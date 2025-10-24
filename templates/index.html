@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MittiWeb | Professional Websites for Bihar Businesses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="font-sans text-gray-800">
+
+  <!-- Banner for Donation -->
+  <div class="bg-green-100 text-center py-3 shadow-md">
+    <p class="text-sm md:text-base font-medium text-green-700">
+      🌱 We donate <span class="font-bold">10% of all profits</span> towards the development of Bihar.
+    </p>
+  </div>
+
+  <!-- Limited Time Offer Banner -->
+  <div class="bg-gradient-to-r from-red-500 to-pink-600 text-white text-center py-2 shadow-lg relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-red-500 to-pink-600 animate-pulse opacity-50"></div>
+    <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+      <span class="text-sm sm:text-base font-bold">🔥 LIMITED TIME OFFER!</span>
+      <span class="text-xs sm:text-sm">Get 30% OFF on all packages + FREE Logo Design</span>
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <span>Ends in:</span>
+        <div id="countdown-timer" class="flex gap-1 font-mono font-bold">
+          <span id="days">00</span>d
+          <span id="hours">00</span>h
+          <span id="minutes">00</span>m
+          <span id="seconds">00</span>s
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <div class="flex items-center">
+          <h1 class="text-xl font-bold text-green-600">MittiWeb</h1>
+        </div>
+        
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex space-x-6">
+          <a href="#templates" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Templates</a>
+          <a href="/portfolio" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Portfolio</a>
+          <a href="/blog" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Blog</a>
+          <a href="/faq" class="text-gray-600 hover:text-green-600 font-medium transition-colors">FAQ</a>
+          <a href="/testimonials" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Testimonials</a>
+        </div>
+        
+        <!-- Desktop Auth Buttons -->
+        <div class="hidden lg:flex items-center space-x-4">
+          <a href="/login" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Login</a>
+          <a href="/register" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors">Register</a>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-button" class="lg:hidden p-2 rounded-md text-gray-600 hover:text-green-600 hover:bg-gray-100 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Mobile Navigation Menu -->
+      <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200 py-4">
+        <div class="flex flex-col space-y-4">
+          <a href="#templates" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Templates</a>
+          <a href="/portfolio" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Portfolio</a>
+          <a href="/blog" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Blog</a>
+          <a href="/faq" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">FAQ</a>
+          <a href="/testimonials" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Testimonials</a>
+          <div class="flex flex-col space-y-2 pt-4 border-t border-gray-200">
+            <a href="/login" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Login</a>
+            <a href="/register" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors text-center">Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-gray-50 via-green-50 to-gray-100 py-12 md:py-24 overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 left-10 w-20 h-20 bg-green-500 rounded-full animate-pulse hidden md:block"></div>
+      <div class="absolute top-32 right-20 w-16 h-16 bg-green-500 rounded-full animate-pulse delay-1000 hidden md:block"></div>
+      <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-green-500 rounded-full animate-pulse delay-2000 hidden md:block"></div>
+      <div class="absolute bottom-32 right-1/3 w-8 h-8 bg-green-500 rounded-full animate-pulse delay-500 hidden md:block"></div>
+    </div>
+    
+    <div class="relative max-w-6xl mx-auto px-4 text-center">
+      <div class="inline-block mb-4 md:mb-6">
+        <span class="bg-green-100 text-green-800 px-4 md:px-6 py-2 rounded-full text-xs md:text-sm font-semibold shadow-sm">
+          🌱 10% of profits donated to Bihar development
+        </span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-4 md:mb-6 leading-tight">
+        <span class="block text-gray-800">Grow Your Business</span>
+        <span class="block bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">With MittiWeb</span>
+        <span class="block text-gray-700 text-xl sm:text-2xl md:text-3xl lg:text-4xl mt-2">Starting at ₹5000</span>
+      </h1>
+      <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 mb-6 md:mb-8 max-w-4xl mx-auto leading-relaxed px-4">
+        Professional websites, logos & business cards for Bihar businesses. 
+        <span class="font-semibold text-green-700">Rooted in local values, designed for digital success.</span>
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center mb-8 md:mb-12 px-4">
+        <a href="#templates" class="w-full sm:w-auto bg-gradient-to-r from-green-600 to-green-700 text-white px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold hover:from-green-700 hover:to-green-800 transition-all duration-300 transform hover:scale-105 shadow-xl">
+          Choose Your Template
+        </a>
+        <a href="#pricing" class="w-full sm:w-auto border-2 border-green-600 text-green-600 px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold hover:bg-green-600 hover:text-white transition-all duration-300 transform hover:scale-105">
+          View Pricing
+        </a>
+        <a href="https://api.whatsapp.com/send?phone=918279354839?text=Hi! I'd like to book a FREE consultation for my website project" class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 md:px-8 py-3 md:py-4 rounded-full text-base md:text-lg font-semibold hover:from-blue-700 hover:to-blue-800 transition-all duration-300 transform hover:scale-105 shadow-xl flex items-center justify-center gap-2">
+          <span>📞</span>
+          <span>FREE Consultation</span>
+        </a>
+      </div>
+      
+      <!-- Trust Indicators -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-8 max-w-4xl mx-auto px-4">
+        <div class="text-center">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-green-600 mb-1 md:mb-2">100+</div>
+          <div class="text-sm md:text-base text-gray-600 font-medium">Websites Created</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-green-600 mb-1 md:mb-2">₹5000</div>
+          <div class="text-sm md:text-base text-gray-600 font-medium">Starting Price</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-green-600 mb-1 md:mb-2">7 Days</div>
+          <div class="text-sm md:text-base text-gray-600 font-medium">Delivery Time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="py-12 md:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Why Your Business Needs a Website</h2>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">In today's digital world, having a professional website is not just an option—it's a necessity for business growth.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+        <div class="group text-center p-4 md:p-8 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg md:text-2xl">📱</span>
+          </div>
+          <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Reach More Customers</h3>
+          <p class="text-sm md:text-base text-gray-600 leading-relaxed">Be discoverable on Google and attract new customers 24/7. Your website works while you sleep!</p>
+        </div>
+        <div class="group text-center p-4 md:p-8 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg md:text-2xl">💼</span>
+          </div>
+          <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Build Trust</h3>
+          <p class="text-sm md:text-base text-gray-600 leading-relaxed">A professional website makes your business look credible and reliable to potential customers.</p>
+        </div>
+        <div class="group text-center p-4 md:p-8 bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 sm:col-span-2 lg:col-span-1">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg md:text-2xl">🚀</span>
+          </div>
+          <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Grow Faster</h3>
+          <p class="text-sm md:text-base text-gray-600 leading-relaxed">Boost sales with online presence, SEO optimization, and WhatsApp integration for instant communication.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Templates Showcase -->
+  <section id="templates" class="py-12 md:py-20 bg-gradient-to-br from-gray-50 to-green-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Choose Your Perfect Template</h2>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">Professional, responsive templates designed specifically for Bihar businesses. Each template is fully customizable and mobile-friendly.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+        <!-- Template 1 -->
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="relative overflow-hidden">
+            <img src="/static/images/templates/restaurant-template.jpg" alt="Restaurant Website" class="w-full h-40 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-2 right-2 sm:top-4 sm:right-4 bg-green-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
+              Popular
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-2 sm:mb-3">
+              <h3 class="text-lg sm:text-xl font-bold text-gray-800">Restaurant Website</h3>
+              <div class="flex text-yellow-400 text-sm sm:text-base">
+                ⭐⭐⭐⭐⭐
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">Perfect for restaurants, cafes, and food businesses with menu display and online ordering.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm text-gray-400 line-through">₹7,143</span>
+                  <span class="bg-red-100 text-red-600 px-1 py-0.5 rounded text-xs font-bold">30% OFF</span>
+                </div>
+                <span class="text-xs sm:text-sm text-gray-500 font-semibold">Now ₹5,000</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <a href="/preview/restaurant" class="w-full sm:w-auto bg-gradient-to-r from-green-600 to-green-700 text-white px-3 sm:px-4 py-2 rounded-full hover:from-green-700 hover:to-green-800 transition-all duration-300 transform hover:scale-105 text-center text-sm sm:text-base" target="_blank">
+                  Live Preview →
+                </a>
+                <a href="https://api.whatsapp.com/send?phone=918279354839?text=Hi! I'm interested in the Restaurant template. Can I get a FREE consultation?" class="w-full sm:w-auto bg-gradient-to-r from-blue-500 to-blue-600 text-white px-3 sm:px-4 py-2 rounded-full hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 text-center text-xs sm:text-sm">
+                  📞 FREE Call
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Template 2 -->
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="relative overflow-hidden">
+            <img src="/static/images/templates/salon-template.jpg" alt="Salon Website" class="w-full h-40 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-2 right-2 sm:top-4 sm:right-4 bg-pink-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
+              Booking
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-2 sm:mb-3">
+              <h3 class="text-lg sm:text-xl font-bold text-gray-800">Salon Website</h3>
+              <div class="flex text-yellow-400 text-sm sm:text-base">
+                ⭐⭐⭐⭐⭐
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">Ideal for salons, spas, and beauty services with appointment booking and service gallery.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm text-gray-400 line-through">₹7,143</span>
+                  <span class="bg-red-100 text-red-600 px-1 py-0.5 rounded text-xs font-bold">30% OFF</span>
+                </div>
+                <span class="text-xs sm:text-sm text-gray-500 font-semibold">Now ₹5,000</span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <a href="/preview/salon" class="w-full sm:w-auto bg-gradient-to-r from-pink-600 to-pink-700 text-white px-3 sm:px-4 py-2 rounded-full hover:from-pink-700 hover:to-pink-800 transition-all duration-300 transform hover:scale-105 text-center text-sm sm:text-base" target="_blank">
+                  Live Preview →
+                </a>
+                <a href="https://api.whatsapp.com/send?phone=918279354839?text=Hi! I'm interested in the Salon template. Can I get a FREE consultation?" class="w-full sm:w-auto bg-gradient-to-r from-blue-500 to-blue-600 text-white px-3 sm:px-4 py-2 rounded-full hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 text-center text-xs sm:text-sm">
+                  📞 FREE Call
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Template 3 -->
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 sm:col-span-2 lg:col-span-1">
+          <div class="relative overflow-hidden">
+            <img src="/static/images/templates/grocery-template.jpg" alt="Grocery Website" class="w-full h-40 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-2 right-2 sm:top-4 sm:right-4 bg-orange-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
+              E-commerce
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-2 sm:mb-3">
+              <h3 class="text-lg sm:text-xl font-bold text-gray-800">Grocery Shop Website</h3>
+              <div class="flex text-yellow-400 text-sm sm:text-base">
+                ⭐⭐⭐⭐⭐
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">Great for grocery stores and retail businesses with product catalog and online ordering.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm text-gray-400 line-through">₹7,143</span>
+                  <span class="bg-red-100 text-red-600 px-1 py-0.5 rounded text-xs font-bold">30% OFF</span>
+                </div>
+                <span class="text-xs sm:text-sm text-gray-500 font-semibold">Now ₹5,000</span>
+              </div>
+              <a href="/preview/grocery" class="w-full sm:w-auto bg-gradient-to-r from-orange-600 to-orange-700 text-white px-3 sm:px-4 py-2 rounded-full hover:from-orange-700 hover:to-orange-800 transition-all duration-300 transform hover:scale-105 text-center text-sm sm:text-base" target="_blank">
+                Live Preview →
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Template 4 - Medical -->
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="relative overflow-hidden">
+            <img src="/static/images/templates/medical-template-alt.jpg" alt="Medical Website" class="w-full h-40 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-2 right-2 sm:top-4 sm:right-4 bg-blue-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
+              Professional
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-2 sm:mb-3">
+              <h3 class="text-lg sm:text-xl font-bold text-gray-800">Medical Website</h3>
+              <div class="flex text-yellow-400 text-sm sm:text-base">
+                ⭐⭐⭐⭐⭐
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">Professional websites for doctors, clinics, and healthcare providers with appointment booking.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm text-gray-400 line-through">₹10,714</span>
+                  <span class="bg-red-100 text-red-600 px-1 py-0.5 rounded text-xs font-bold">30% OFF</span>
+                </div>
+                <span class="text-xs sm:text-sm text-gray-500 font-semibold">Now ₹7,500</span>
+              </div>
+              <a href="/preview/medical" class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-blue-700 text-white px-3 sm:px-4 py-2 rounded-full hover:from-blue-700 hover:to-blue-800 transition-all duration-300 transform hover:scale-105 text-center text-sm sm:text-base" target="_blank">
+                Live Preview →
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Template 5 - Education -->
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="relative overflow-hidden">
+            <img src="/static/images/templates/education-template-alt.jpg" alt="Education Website" class="w-full h-40 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-2 right-2 sm:top-4 sm:right-4 bg-orange-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
+              Academic
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-2 sm:mb-3">
+              <h3 class="text-lg sm:text-xl font-bold text-gray-800">Education Website</h3>
+              <div class="flex text-yellow-400 text-sm sm:text-base">
+                ⭐⭐⭐⭐⭐
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">Perfect for schools, colleges, and educational institutions with course catalogs and student portals.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm text-gray-400 line-through">₹8,571</span>
+                  <span class="bg-red-100 text-red-600 px-1 py-0.5 rounded text-xs font-bold">30% OFF</span>
+                </div>
+                <span class="text-xs sm:text-sm text-gray-500 font-semibold">Now ₹6,000</span>
+              </div>
+              <a href="/preview/education" class="w-full sm:w-auto bg-gradient-to-r from-orange-600 to-orange-700 text-white px-3 sm:px-4 py-2 rounded-full hover:from-orange-700 hover:to-orange-800 transition-all duration-300 transform hover:scale-105 text-center text-sm sm:text-base" target="_blank">
+                Live Preview →
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Template 6 - E-commerce -->
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="relative overflow-hidden">
+            <img src="/static/images/templates/ecommerce-template.jpg" alt="E-commerce Website" class="w-full h-40 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-2 right-2 sm:top-4 sm:right-4 bg-red-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
+              Complete Store
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-2 sm:mb-3">
+              <h3 class="text-lg sm:text-xl font-bold text-gray-800">E-commerce Website</h3>
+              <div class="flex text-yellow-400 text-sm sm:text-base">
+                ⭐⭐⭐⭐⭐
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">Complete online store solution for selling products with shopping cart and payment gateway.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm text-gray-400 line-through">₹14,286</span>
+                  <span class="bg-red-100 text-red-600 px-1 py-0.5 rounded text-xs font-bold">30% OFF</span>
+                </div>
+                <span class="text-xs sm:text-sm text-gray-500 font-semibold">Now ₹10,000</span>
+              </div>
+              <a href="/preview/ecommerce" class="w-full sm:w-auto bg-gradient-to-r from-red-600 to-red-700 text-white px-3 sm:px-4 py-2 rounded-full hover:from-red-700 hover:to-red-800 transition-all duration-300 transform hover:scale-105 text-center text-sm sm:text-base" target="_blank">
+                Live Preview →
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Template 7 - Real Estate -->
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="relative overflow-hidden">
+            <img src="/static/images/templates/realestate-template.jpg" alt="Real Estate Website" class="w-full h-40 sm:h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute top-2 right-2 sm:top-4 sm:right-4 bg-amber-600 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
+              Property
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <div class="flex items-center justify-between mb-2 sm:mb-3">
+              <h3 class="text-lg sm:text-xl font-bold text-gray-800">Real Estate Website</h3>
+              <div class="flex text-yellow-400 text-sm sm:text-base">
+                ⭐⭐⭐⭐⭐
+              </div>
+            </div>
+            <p class="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">Professional websites for real estate agents and agencies with property listings and search filters.</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0">
+              <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs sm:text-sm text-gray-400 line-through">₹11,429</span>
+                  <span class="bg-red-100 text-red-600 px-1 py-0.5 rounded text-xs font-bold">30% OFF</span>
+                </div>
+                <span class="text-xs sm:text-sm text-gray-500 font-semibold">Now ₹8,000</span>
+              </div>
+              <a href="/preview/realestate" class="w-full sm:w-auto bg-gradient-to-r from-amber-600 to-amber-700 text-white px-3 sm:px-4 py-2 rounded-full hover:from-amber-700 hover:to-amber-800 transition-all duration-300 transform hover:scale-105 text-center text-sm sm:text-base" target="_blank">
+                Live Preview →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Features Section -->
+  <section class="py-12 md:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">More Than Just Templates</h2>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">Explore our comprehensive platform with additional resources and features to help your business succeed.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+        <div class="group text-center p-4 md:p-8 bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg md:text-2xl">📚</span>
+          </div>
+          <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Knowledge Base</h3>
+          <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Learn from our comprehensive guides and tutorials</p>
+          <a href="/knowledge-base" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition-colors text-sm">Explore</a>
+        </div>
+        
+        <div class="group text-center p-4 md:p-8 bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg md:text-2xl">❓</span>
+          </div>
+          <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">FAQ</h3>
+          <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Find answers to common questions</p>
+          <a href="/faq" class="inline-block bg-purple-600 text-white px-4 py-2 rounded-full hover:bg-purple-700 transition-colors text-sm">View FAQ</a>
+        </div>
+
+        <div class="group text-center p-4 md:p-8 bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg md:text-2xl">🎨</span>
+          </div>
+          <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Logo Design</h3>
+          <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Professional logo design for your business</p>
+          <a href="#logo-services" class="inline-block bg-orange-600 text-white px-4 py-2 rounded-full hover:bg-orange-700 transition-colors text-sm">Learn More</a>
+        </div>
+        
+        <div class="group text-center p-4 md:p-8 bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg md:text-2xl">💳</span>
+          </div>
+          <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Business Cards</h3>
+          <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Custom business card design & printing</p>
+          <a href="#business-card-services" class="inline-block bg-pink-600 text-white px-4 py-2 rounded-full hover:bg-pink-700 transition-colors text-sm">Learn More</a>
+        </div>
+        
+        <div class="group text-center p-4 md:p-8 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg md:text-2xl">💼</span>
+          </div>
+          <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Portfolio</h3>
+          <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">See our successful projects</p>
+          <a href="/portfolio" class="inline-block bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors text-sm">View Work</a>
+        </div>
+        
+        <div class="group text-center p-4 md:p-8 bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg md:text-2xl">⭐</span>
+          </div>
+          <h3 class="text-lg md:text-2xl font-bold text-gray-800 mb-3 md:mb-4">Testimonials</h3>
+          <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-4">Read client success stories</p>
+          <a href="/testimonials" class="inline-block bg-pink-600 text-white px-4 py-2 rounded-full hover:bg-pink-700 transition-colors text-sm">Read Reviews</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Plans -->
+  <section id="pricing" class="py-12 md:py-20 bg-gradient-to-br from-white to-green-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Simple, Transparent Pricing</h2>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">Choose the perfect plan for your business. All plans include our commitment to Bihar's development.</p>
+        
+        <!-- Special Offer Alert -->
+        <div class="mt-6 bg-gradient-to-r from-red-500 to-pink-600 text-white rounded-2xl p-4 sm:p-6 max-w-2xl mx-auto shadow-xl">
+          <div class="flex items-center justify-center gap-2 mb-2">
+            <span class="text-2xl">🎉</span>
+            <h3 class="text-lg sm:text-xl font-bold">LIMITED TIME OFFER!</h3>
+          </div>
+          <p class="text-sm sm:text-base mb-3">Get 30% OFF on all packages + FREE Logo Design (Worth ₹2,500)</p>
+        <p class="text-xs text-gray-200">Save up to ₹8,571 on Premium packages!</p>
+          <div class="flex items-center justify-center gap-4 text-xs sm:text-sm">
+            <span>Offer ends in:</span>
+            <div id="pricing-countdown" class="flex gap-1 font-mono font-bold">
+              <span id="pricing-days">00</span>d
+              <span id="pricing-hours">00</span>h
+              <span id="pricing-minutes">00</span>m
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
+        
+        <!-- Basic Plan -->
+        <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 p-4 sm:p-6 md:p-8 relative">
+          <div class="text-center mb-4 md:mb-6">
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-1 md:mb-2">Basic</h3>
+            <p class="text-sm sm:text-base text-gray-600">Perfect for small businesses getting started</p>
+          </div>
+          <div class="text-center mb-6 md:mb-8">
+            <div class="flex items-center justify-center gap-2 mb-2">
+              <span class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-400 line-through">₹7,143</span>
+              <span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs sm:text-sm font-bold">30% OFF</span>
+            </div>
+            <span class="text-3xl sm:text-4xl md:text-5xl font-bold text-green-600">₹5,000</span>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1 md:mt-2">One-time payment • You save ₹2,143</p>
+          </div>
+          <ul class="space-y-3 md:space-y-4 mb-6 md:mb-8">
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">1-page responsive website</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Contact form integration</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Mobile-friendly design</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">7-day delivery</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-orange-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-orange-600 text-xs sm:text-sm">+</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Add Logo Design (+₹2,500)</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-pink-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-pink-600 text-xs sm:text-sm">+</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Add Business Cards (+₹1,500)</span>
+            </li>
+          </ul>
+          <div class="bg-green-50 rounded-lg p-3 md:p-4 mb-4 md:mb-6">
+            <p class="text-xs sm:text-sm text-green-700 text-center font-medium">🌱 Includes 10% donation to Bihar development</p>
+          </div>
+          <div class="space-y-2">
+            <button id="get-started-basic" data-plan="basic" data-price="5000" class="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-2 sm:py-3 rounded-full font-semibold hover:from-green-700 hover:to-green-800 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base">
+              Get Started
+            </button>
+            <a href="https://api.whatsapp.com/send?phone=918279354839?text=Hi! I'm interested in the Basic plan. Can I get a FREE consultation?" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-2 sm:py-3 rounded-full font-semibold hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base text-center block">
+              📞 FREE Consultation
+            </a>
+          </div>
+        </div>
+
+        <!-- Standard Plan -->
+        <div class="group bg-white rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-500 transform hover:-translate-y-2 p-4 sm:p-6 md:p-8 relative border-2 border-green-200">
+          <div class="absolute -top-2 sm:-top-3 md:-top-4 left-1/2 transform -translate-x-1/2">
+            <span class="bg-gradient-to-r from-green-600 to-green-700 text-white px-3 sm:px-4 md:px-6 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-semibold">
+              Most Popular
+            </span>
+          </div>
+          <div class="text-center mb-4 md:mb-6">
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-1 md:mb-2">Standard</h3>
+            <p class="text-sm sm:text-base text-gray-600">Ideal for growing businesses</p>
+          </div>
+          <div class="text-center mb-6 md:mb-8">
+            <div class="flex items-center justify-center gap-2 mb-2">
+              <span class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-400 line-through">₹14,286</span>
+              <span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs sm:text-sm font-bold">30% OFF</span>
+            </div>
+            <span class="text-3xl sm:text-4xl md:text-5xl font-bold text-green-600">₹10,000</span>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1 md:mt-2">One-time payment • You save ₹4,286</p>
+          </div>
+          <ul class="space-y-3 md:space-y-4 mb-6 md:mb-8">
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">3-4 page responsive website</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Photo gallery & Google Maps</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Social media integration</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Basic SEO optimization</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">7-day delivery</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-orange-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-orange-600 text-xs sm:text-sm">+</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Add Logo Design (+₹2,500)</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-pink-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-pink-600 text-xs sm:text-sm">+</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Add Business Cards (+₹1,500)</span>
+            </li>
+          </ul>
+          <div class="bg-green-50 rounded-lg p-3 md:p-4 mb-4 md:mb-6">
+            <p class="text-xs sm:text-sm text-green-700 text-center font-medium">🌱 Includes 10% donation to Bihar development</p>
+          </div>
+          <div class="space-y-2">
+            <button id="get-started-standard" data-plan="standard" data-price="10000" class="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-2 sm:py-3 rounded-full font-semibold hover:from-green-700 hover:to-green-800 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base">
+              Get Started
+            </button>
+            <a href="https://api.whatsapp.com/send?phone=918279354839?text=Hi! I'm interested in the Standard plan. Can I get a FREE consultation?" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-2 sm:py-3 rounded-full font-semibold hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base text-center block">
+              📞 FREE Consultation
+            </a>
+          </div>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 p-4 sm:p-6 md:p-8 relative sm:col-span-2 lg:col-span-1">
+          <div class="text-center mb-4 md:mb-6">
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-1 md:mb-2">Premium</h3>
+            <p class="text-sm sm:text-base text-gray-600">Complete solution for established businesses</p>
+          </div>
+          <div class="text-center mb-6 md:mb-8">
+            <div class="flex items-center justify-center gap-2 mb-2">
+              <span class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-400 line-through">₹28,571</span>
+              <span class="bg-red-100 text-red-600 px-2 py-1 rounded-full text-xs sm:text-sm font-bold">30% OFF</span>
+            </div>
+            <span class="text-3xl sm:text-4xl md:text-5xl font-bold text-green-600">₹20,000</span>
+            <p class="text-xs sm:text-sm text-gray-500 mt-1 md:mt-2">One-time payment • You save ₹8,571</p>
+          </div>
+          <ul class="space-y-3 md:space-y-4 mb-6 md:mb-8">
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Fully custom website</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Blog + Advanced SEO</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">WhatsApp chat integration</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">E-commerce functionality</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-green-600 text-xs sm:text-sm">✓</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">7-day delivery + 1 month support</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-orange-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-orange-600 text-xs sm:text-sm">+</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Add Logo Design (+₹2,500)</span>
+            </li>
+            <li class="flex items-center">
+              <span class="w-5 h-5 sm:w-6 sm:h-6 bg-pink-100 rounded-full flex items-center justify-center mr-2 sm:mr-3 flex-shrink-0">
+                <span class="text-pink-600 text-xs sm:text-sm">+</span>
+              </span>
+              <span class="text-sm sm:text-base text-gray-700">Add Business Cards (+₹1,500)</span>
+            </li>
+          </ul>
+          <div class="bg-green-50 rounded-lg p-3 md:p-4 mb-4 md:mb-6">
+            <p class="text-xs sm:text-sm text-green-700 text-center font-medium">🌱 Includes 10% donation to Bihar development</p>
+          </div>
+          <div class="space-y-2">
+            <button id="get-started-premium" data-plan="premium" data-price="20000" class="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-2 sm:py-3 rounded-full font-semibold hover:from-green-700 hover:to-green-800 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base">
+              Get Started
+            </button>
+            <a href="https://api.whatsapp.com/send?phone=918279354839?text=Hi! I'm interested in the Premium plan. Can I get a FREE consultation?" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-2 sm:py-3 rounded-full font-semibold hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 text-sm sm:text-base text-center block">
+              📞 FREE Consultation
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo Design Services -->
+  <section id="logo-services" class="py-12 md:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-orange-600 to-orange-800 bg-clip-text text-transparent">Professional Logo Design</h2>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">Create a memorable brand identity with our custom logo design services tailored for Bihar businesses.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center mb-12">
+        <div>
+          <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6">Why Choose Our Logo Design?</h3>
+          <div class="space-y-4">
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <span class="text-orange-600 text-sm">✓</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">Custom Design Process</h4>
+                <p class="text-gray-600 text-sm">We work closely with you to understand your business and create a unique logo that represents your brand perfectly.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <span class="text-orange-600 text-sm">✓</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">Multiple Concepts</h4>
+                <p class="text-gray-600 text-sm">Get 3-5 different logo concepts to choose from, with unlimited revisions until you're completely satisfied.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <span class="text-orange-600 text-sm">✓</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">All File Formats</h4>
+                <p class="text-gray-600 text-sm">Receive your logo in all formats (PNG, JPG, SVG, PDF) for use across all platforms and media.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <span class="text-orange-600 text-sm">✓</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">Fast Delivery</h4>
+                <p class="text-gray-600 text-sm">Get your professional logo delivered within 3-5 business days.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-8">
+          <h4 class="text-xl font-bold text-gray-800 mb-4">Logo Design Packages</h4>
+          <div class="space-y-4">
+            <div class="bg-white rounded-lg p-4 shadow-sm">
+              <div class="flex justify-between items-center mb-2">
+                <h5 class="font-semibold text-gray-800">Basic Logo</h5>
+                <span class="text-orange-600 font-bold">₹2,500</span>
+              </div>
+              <p class="text-sm text-gray-600">3 logo concepts, 2 revisions, all file formats</p>
+            </div>
+            <div class="bg-white rounded-lg p-4 shadow-sm border-2 border-orange-200">
+              <div class="flex justify-between items-center mb-2">
+                <h5 class="font-semibold text-gray-800">Premium Logo</h5>
+                <span class="text-orange-600 font-bold">₹4,500</span>
+              </div>
+              <p class="text-sm text-gray-600">5 logo concepts, unlimited revisions, brand guidelines</p>
+            </div>
+            <div class="bg-white rounded-lg p-4 shadow-sm">
+              <div class="flex justify-between items-center mb-2">
+                <h5 class="font-semibold text-gray-800">Complete Branding</h5>
+                <span class="text-orange-600 font-bold">₹7,500</span>
+              </div>
+              <p class="text-sm text-gray-600">Logo + business card + letterhead design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Business Card Services -->
+  <section id="business-card-services" class="py-12 md:py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-pink-600 to-pink-800 bg-clip-text text-transparent">Professional Business Cards</h2>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">Make a lasting impression with custom-designed business cards that reflect your brand's professionalism.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-8 order-2 lg:order-1">
+          <h4 class="text-xl font-bold text-gray-800 mb-4">Business Card Packages</h4>
+          <div class="space-y-4">
+            <div class="bg-white rounded-lg p-4 shadow-sm">
+              <div class="flex justify-between items-center mb-2">
+                <h5 class="font-semibold text-gray-800">Design Only</h5>
+                <span class="text-pink-600 font-bold">₹1,500</span>
+              </div>
+              <p class="text-sm text-gray-600">Custom design, print-ready files, 2 revisions</p>
+            </div>
+            <div class="bg-white rounded-lg p-4 shadow-sm border-2 border-pink-200">
+              <div class="flex justify-between items-center mb-2">
+                <h5 class="font-semibold text-gray-800">Design + Print (100 cards)</h5>
+                <span class="text-pink-600 font-bold">₹3,500</span>
+              </div>
+              <p class="text-sm text-gray-600">Custom design + premium printing + delivery</p>
+            </div>
+            <div class="bg-white rounded-lg p-4 shadow-sm">
+              <div class="flex justify-between items-center mb-2">
+                <h5 class="font-semibold text-gray-800">Design + Print (500 cards)</h5>
+                <span class="text-pink-600 font-bold">₹5,500</span>
+              </div>
+              <p class="text-sm text-gray-600">Custom design + premium printing + delivery</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="order-1 lg:order-2">
+          <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6">Why Our Business Cards Stand Out?</h3>
+          <div class="space-y-4">
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <span class="text-pink-600 text-sm">✓</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">Premium Quality</h4>
+                <p class="text-gray-600 text-sm">High-quality cardstock with professional finishing options like matte, glossy, or textured.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <span class="text-pink-600 text-sm">✓</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">Custom Design</h4>
+                <p class="text-gray-600 text-sm">Unique designs that match your brand identity and make you memorable to potential clients.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <span class="text-pink-600 text-sm">✓</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">Fast Turnaround</h4>
+                <p class="text-gray-600 text-sm">Design completed in 2-3 days, printing and delivery in 5-7 business days.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <span class="text-pink-600 text-sm">✓</span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-1">Local Delivery</h4>
+                <p class="text-gray-600 text-sm">Free delivery across Bihar with tracking and insurance for your order.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section class="py-12 md:py-20 bg-gradient-to-br from-gray-50 to-green-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Latest from Our Blog</h2>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">Stay updated with the latest web design trends, tips, and insights to grow your business online.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="bg-gradient-to-r from-green-500 to-green-600 h-48 flex items-center justify-center">
+            <span class="text-white text-4xl">📱</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Mobile-First Design: Why It Matters</h3>
+            <p class="text-sm text-gray-600 mb-4">Learn why mobile-first design is crucial for your business website and how it can improve your customer experience.</p>
+            <a href="/blog" class="text-green-600 hover:text-green-700 font-medium text-sm">Read More →</a>
+          </div>
+        </div>
+        
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-48 flex items-center justify-center">
+            <span class="text-white text-4xl">🔍</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-2">SEO Tips for Small Businesses</h3>
+            <p class="text-sm text-gray-600 mb-4">Simple SEO strategies that can help your Bihar business get found on Google and attract more customers.</p>
+            <a href="/blog" class="text-green-600 hover:text-green-700 font-medium text-sm">Read More →</a>
+          </div>
+        </div>
+        
+        <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-48 flex items-center justify-center">
+            <span class="text-white text-4xl">💡</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-2">Choosing the Right Template</h3>
+            <p class="text-sm text-gray-600 mb-4">A complete guide to selecting the perfect website template for your business type and goals.</p>
+            <a href="/blog" class="text-green-600 hover:text-green-700 font-medium text-sm">Read More →</a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-8">
+        <a href="/blog" class="inline-block bg-green-600 text-white px-6 py-3 rounded-full hover:bg-green-700 transition-colors font-medium">
+          View All Blog Posts
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-12 md:py-20 bg-gradient-to-br from-gray-50 to-green-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Why Choose Us?</h2>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">We're not just another web design company. We're your local partners in Bihar's digital transformation.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+        <div class="group text-center p-4 sm:p-6 bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg sm:text-2xl">💰</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Affordable Pricing</h3>
+          <p class="text-sm sm:text-base text-gray-600">Plans starting at just ₹5,000 – perfect for small businesses without breaking the bank.</p>
+        </div>
+        
+        <div class="group text-center p-4 sm:p-6 bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg sm:text-2xl">🏠</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Local Support</h3>
+          <p class="text-sm sm:text-base text-gray-600">We are based in Bihar and understand your local market needs and challenges.</p>
+        </div>
+        
+        <div class="group text-center p-4 sm:p-6 bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg sm:text-2xl">⚡</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">Fast Delivery</h3>
+          <p class="text-sm sm:text-base text-gray-600">Your professional website will be ready in just 7 days with our efficient process.</p>
+        </div>
+        
+        <div class="group text-center p-4 sm:p-6 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border-2 border-green-200 sm:col-span-2 lg:col-span-1">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-white text-lg sm:text-2xl">🌱</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-green-700 mb-2 sm:mb-3">Social Impact</h3>
+          <p class="text-sm sm:text-base text-gray-600">
+            We donate <strong>10% of all profits</strong> to support 
+            development projects in Bihar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Contribution -->
+  <section class="py-12 md:py-20 bg-gradient-to-br from-green-50 via-green-100 to-green-200 relative overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-10 left-10 w-20 h-20 bg-green-500 rounded-full animate-pulse hidden md:block"></div>
+      <div class="absolute top-32 right-20 w-16 h-16 bg-green-500 rounded-full animate-pulse delay-1000 hidden md:block"></div>
+      <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-green-500 rounded-full animate-pulse delay-2000 hidden md:block"></div>
+      <div class="absolute bottom-32 right-1/3 w-8 h-8 bg-green-500 rounded-full animate-pulse delay-500 hidden md:block"></div>
+    </div>
+    
+    <div class="relative max-w-6xl mx-auto px-4 text-center">
+      <div class="inline-block mb-4 md:mb-6">
+        <span class="bg-green-200 text-green-800 px-4 md:px-6 py-2 rounded-full text-xs md:text-sm font-semibold">
+          🌱 Social Impact Initiative
+        </span>
+      </div>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold mb-4 md:mb-6 leading-tight">
+        <span class="block text-green-800">Giving Back to</span>
+        <span class="block bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Bihar</span>
+      </h2>
+      <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-700 mb-6 md:mb-8 max-w-4xl mx-auto leading-relaxed px-4">
+        We believe in growing together. That's why <strong class="text-green-700">10% of all our profits</strong> 
+        are donated to initiatives that support the development of Bihar —
+        including education, digital literacy, and small business empowerment.
+      </p>
+      
+      <!-- Impact Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-8 max-w-4xl mx-auto mb-6 md:mb-8">
+        <div class="text-center">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-green-600 mb-1 md:mb-2">₹50,000+</div>
+          <div class="text-sm md:text-base text-gray-600 font-medium">Donated to Bihar Development</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-green-600 mb-1 md:mb-2">10+</div>
+          <div class="text-sm md:text-base text-gray-600 font-medium">Development Projects Supported</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl sm:text-3xl md:text-4xl font-bold text-green-600 mb-1 md:mb-2">1000+</div>
+          <div class="text-sm md:text-base text-gray-600 font-medium">Lives Impacted</div>
+        </div>
+      </div>
+      
+      <p class="text-sm sm:text-base md:text-lg text-gray-600 italic font-medium px-4">
+        When your business grows, Bihar grows with you.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-12 md:py-20 bg-gradient-to-br from-white to-gray-50">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-8 md:mb-12">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 bg-gradient-to-r from-green-600 to-green-800 bg-clip-text text-transparent">Get in Touch</h2>
+        <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl mx-auto px-4">Ready to take your business online? Let's discuss your project and create something amazing together.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12">
+        <!-- Contact Form -->
+        <div class="bg-white rounded-2xl shadow-xl p-4 sm:p-6 md:p-8">
+          <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Send us a Message</h3>
+          <form id="contactForm" class="space-y-4 sm:space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+              <input type="text" placeholder="Your Name" class="border border-gray-300 rounded-lg p-3 sm:p-4 w-full focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 text-sm sm:text-base" required>
+              <input type="tel" placeholder="Phone Number" class="border border-gray-300 rounded-lg p-3 sm:p-4 w-full focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 text-sm sm:text-base" required>
+            </div>
+            <input type="text" placeholder="Business Type" class="border border-gray-300 rounded-lg p-3 sm:p-4 w-full focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 text-sm sm:text-base" required>
+            <textarea placeholder="Tell us about your project..." class="border border-gray-300 rounded-lg p-3 sm:p-4 w-full focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 text-sm sm:text-base" rows="4" required></textarea>
+            <button type="submit" class="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-3 sm:py-4 px-4 sm:px-6 rounded-lg font-semibold hover:from-green-700 hover:to-green-800 transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base">
+              Send Message
+            </button>
+          </form>
+        </div>
+        
+        <!-- Contact Info -->
+        <div class="space-y-4 sm:space-y-6 md:space-y-8">
+          <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-4 sm:p-6 md:p-8">
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Why Choose Us?</h3>
+            <div class="space-y-3 sm:space-y-4">
+              <div class="flex items-center">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 bg-green-500 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                  <span class="text-white text-xs sm:text-sm">✓</span>
+                </div>
+                <span class="text-sm sm:text-base text-gray-700">Free consultation and project planning</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 bg-green-500 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                  <span class="text-white text-xs sm:text-sm">✓</span>
+                </div>
+                <span class="text-sm sm:text-base text-gray-700">7-day delivery guarantee</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 bg-green-500 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                  <span class="text-white text-xs sm:text-sm">✓</span>
+                </div>
+                <span class="text-sm sm:text-base text-gray-700">Mobile-friendly responsive design</span>
+              </div>
+              <div class="flex items-center">
+                <div class="w-6 h-6 sm:w-8 sm:h-8 bg-green-500 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                  <span class="text-white text-xs sm:text-sm">✓</span>
+                </div>
+                <span class="text-sm sm:text-base text-gray-700">WhatsApp integration included</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-2xl shadow-lg p-4 sm:p-6 md:p-8">
+            <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Quick Contact</h3>
+            <div class="space-y-3 sm:space-y-4">
+              <div class="flex items-center">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-green-100 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                  <span class="text-green-600 text-sm sm:text-lg">📱</span>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800 text-sm sm:text-base">WhatsApp</p>
+                  <a href="https://api.whatsapp.com/send?phone=918279354839" class="text-green-600 hover:text-green-700 transition-colors duration-300 text-sm sm:text-base">+91-8279354839</a>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-green-100 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                  <span class="text-green-600 text-sm sm:text-lg">📧</span>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800 text-sm sm:text-base">Email</p>
+                  <a href="mailto:info@mittiweb.com" class="text-green-600 hover:text-green-700 transition-colors duration-300 text-sm sm:text-base break-all">info@mittiweb.com</a>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 bg-green-100 rounded-full flex items-center justify-center mr-3 sm:mr-4 flex-shrink-0">
+                  <span class="text-green-600 text-sm sm:text-lg">📍</span>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800 text-sm sm:text-base">Location</p>
+                  <p class="text-gray-600 text-sm sm:text-base">Patna, Bihar, India</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-gray-900 to-gray-800 text-gray-300 py-8 md:py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-6 md:mb-8">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <h3 class="text-lg sm:text-xl font-bold text-white mb-3 sm:mb-4">MittiWeb</h3>
+          <p class="text-sm sm:text-base text-gray-400 mb-3 sm:mb-4">Rooted in Bihar's soil, growing in the digital world. Professional websites, logos & business cards for local businesses.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm sm:text-base">Facebook</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm sm:text-base">Twitter</a>
+            <a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm sm:text-base">LinkedIn</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-base sm:text-lg font-semibold text-white mb-3 sm:mb-4">Services</h4>
+          <ul class="space-y-2">
+            <li><a href="#templates" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm sm:text-base">Website Templates</a></li>
+            <li><a href="#pricing" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm sm:text-base">Pricing Plans</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm sm:text-base">Custom Development</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300 text-sm sm:text-base">SEO Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-base sm:text-lg font-semibold text-white mb-3 sm:mb-4">Contact Info</h4>
+          <div class="space-y-2">
+            <p class="text-gray-400 text-sm sm:text-base">📱 +91-8279354839</p>
+            <p class="text-gray-400 text-sm sm:text-base break-all">📧 info@mittiweb.com</p>
+            <p class="text-gray-400 text-sm sm:text-base">📍 Patna, Bihar, India</p>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 pt-6 md:pt-8 text-center">
+        <p class="text-gray-400 text-sm sm:text-base">© 2025 MittiWeb. 10% of profits go to the development of Bihar 🇮🇳</p>
+        <p class="text-xs sm:text-sm text-gray-500 mt-2">Made with ❤️ for Bihar's digital growth</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Consultation Button -->
+  <div id="floating-consultation" class="fixed bottom-6 right-6 z-50 hidden sm:block">
+    <a href="https://api.whatsapp.com/send?phone=918279354839?text=Hi! I'd like to book a FREE consultation for my website project" 
+       class="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-110 flex items-center gap-2 font-semibold animate-pulse">
+      <span class="text-xl">📞</span>
+      <span>FREE Consultation</span>
+    </a>
+  </div>
+
+  <!-- Exit Intent Popup -->
+  <div id="exit-popup" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-6 sm:p-8 max-w-md w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300" id="popup-content">
+      <div class="text-center">
+        <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span class="text-white text-2xl">🎉</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 mb-2">Wait! Don't Go Yet!</h3>
+        <p class="text-gray-600 mb-4">Get <strong class="text-red-600">30% OFF</strong> on your first website + <strong class="text-green-600">FREE Logo Design</strong> worth ₹2,500!</p>
+        <p class="text-sm text-gray-500 mb-4">Save up to ₹8,571 on Premium packages!</p>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-3 mb-6">
+          <p class="text-sm text-red-700 font-semibold">⏰ Limited Time Offer - Expires in:</p>
+          <div id="popup-countdown" class="flex justify-center gap-2 text-lg font-mono font-bold text-red-600 mt-1">
+            <span id="popup-days">00</span>d
+            <span id="popup-hours">00</span>h
+            <span id="popup-minutes">00</span>m
+          </div>
+        </div>
+        <div class="space-y-3">
+          <a href="https://api.whatsapp.com/send?phone=918279354839?text=Hi! I want to claim the 30% OFF offer with FREE logo design!" 
+             class="w-full bg-gradient-to-r from-green-600 to-green-700 text-white py-3 px-6 rounded-full font-semibold hover:from-green-700 hover:to-green-800 transition-all duration-300 transform hover:scale-105 block text-center">
+            🎉 Claim My 30% OFF + FREE Logo
+          </a>
+          <button onclick="closeExitPopup()" class="w-full text-gray-500 hover:text-gray-700 transition-colors text-sm">
+            No thanks, I'll pay full price
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  
+  <!-- Mobile Menu JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', function() {
+          mobileMenu.classList.toggle('hidden');
+          
+          // Toggle hamburger icon
+          const icon = mobileMenuButton.querySelector('svg');
+          if (mobileMenu.classList.contains('hidden')) {
+            icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+          } else {
+            icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+          }
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            mobileMenu.classList.add('hidden');
+            const icon = mobileMenuButton.querySelector('svg');
+            icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+          });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+          if (!mobileMenuButton.contains(event.target) && !mobileMenu.contains(event.target)) {
+            mobileMenu.classList.add('hidden');
+            const icon = mobileMenuButton.querySelector('svg');
+            icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+          }
+        });
+      }
+    });
+
+    // Countdown Timer Functionality
+    function updateCountdown() {
+      // Set the end date (7 days from now)
+      const endDate = new Date();
+      endDate.setDate(endDate.getDate() + 7);
+      
+      function updateTimer() {
+        const now = new Date().getTime();
+        const distance = endDate.getTime() - now;
+        
+        if (distance < 0) {
+          // Reset timer when it expires
+          endDate.setDate(endDate.getDate() + 7);
+          return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        // Update main countdown
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        
+        if (daysEl) daysEl.textContent = days.toString().padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+        if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
+        if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+        
+        // Update pricing countdown
+        const pricingDaysEl = document.getElementById('pricing-days');
+        const pricingHoursEl = document.getElementById('pricing-hours');
+        const pricingMinutesEl = document.getElementById('pricing-minutes');
+        
+        if (pricingDaysEl) pricingDaysEl.textContent = days.toString().padStart(2, '0');
+        if (pricingHoursEl) pricingHoursEl.textContent = hours.toString().padStart(2, '0');
+        if (pricingMinutesEl) pricingMinutesEl.textContent = minutes.toString().padStart(2, '0');
+        
+        // Update popup countdown
+        const popupDaysEl = document.getElementById('popup-days');
+        const popupHoursEl = document.getElementById('popup-hours');
+        const popupMinutesEl = document.getElementById('popup-minutes');
+        
+        if (popupDaysEl) popupDaysEl.textContent = days.toString().padStart(2, '0');
+        if (popupHoursEl) popupHoursEl.textContent = hours.toString().padStart(2, '0');
+        if (popupMinutesEl) popupMinutesEl.textContent = minutes.toString().padStart(2, '0');
+      }
+      
+      updateTimer();
+      setInterval(updateTimer, 1000);
+    }
+
+    // Exit Intent Popup
+    let exitIntentShown = false;
+    let mouseY = 0;
+    
+    function showExitPopup() {
+      if (exitIntentShown) return;
+      exitIntentShown = true;
+      const popup = document.getElementById('exit-popup');
+      const content = document.getElementById('popup-content');
+      popup.classList.remove('hidden');
+      setTimeout(() => {
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+      }, 10);
+    }
+    
+    function closeExitPopup() {
+      const popup = document.getElementById('exit-popup');
+      const content = document.getElementById('popup-content');
+      content.classList.remove('scale-100');
+      content.classList.add('scale-95');
+      setTimeout(() => {
+        popup.classList.add('hidden');
+      }, 300);
+    }
+    
+    // Track mouse movement for exit intent
+    document.addEventListener('mousemove', function(e) {
+      mouseY = e.clientY;
+    });
+    
+    document.addEventListener('mouseleave', function(e) {
+      if (e.clientY <= 0 && !exitIntentShown) {
+        showExitPopup();
+      }
+    });
+    
+    // Show floating button after scroll
+    function showFloatingButton() {
+      const floatingBtn = document.getElementById('floating-consultation');
+      if (window.scrollY > 500) {
+        floatingBtn.classList.remove('hidden');
+      } else {
+        floatingBtn.classList.add('hidden');
+      }
+    }
+    
+    // Initialize everything
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCountdown();
+      showFloatingButton();
+      
+      window.addEventListener('scroll', showFloatingButton);
+      
+      // Close popup when clicking outside
+      document.getElementById('exit-popup').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeExitPopup();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

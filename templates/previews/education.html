@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ template.name }} - Preview</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FF8C00;
+            --secondary-color: #FFA500;
+            --accent-color: #FFD700;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .faculty-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="fas fa-graduation-cap me-2"></i>Bihar Education Institute
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#courses">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#faculty">Faculty</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#admissions">Admissions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Empowering Minds, Building Futures</h1>
+                    <p class="lead mb-4">Join Bihar Education Institute and embark on a journey of academic excellence. We provide quality education that prepares students for success in their chosen fields.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#admissions" class="btn btn-light btn-lg">
+                            <i class="fas fa-user-plus me-2"></i>Apply Now
+                        </a>
+                        <a href="#courses" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-book me-2"></i>View Courses
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <i class="fas fa-graduation-cap fa-10x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold">Why Choose Our Institute?</h2>
+                    <p class="text-muted">We provide exceptional education with modern facilities and experienced faculty</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-chalkboard-teacher fa-3x text-primary mb-3"></i>
+                        <h5>Expert Faculty</h5>
+                        <p class="text-muted">Highly qualified and experienced teachers dedicated to student success</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-laptop fa-3x text-primary mb-3"></i>
+                        <h5>Modern Labs</h5>
+                        <p class="text-muted">State-of-the-art laboratories and computer facilities</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <i class="fas fa-trophy fa-3x text-primary mb-3"></i>
+                        <h5>Academic Excellence</h5>
+                        <p class="text-muted">Consistently high academic performance and placement records</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-5 bg-light">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold">Our Courses</h2>
+                    <p class="text-muted">Comprehensive programs designed to meet industry demands</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="p-4">
+                            <i class="fas fa-code fa-3x text-primary mb-3"></i>
+                            <h5>Computer Science</h5>
+                            <p class="text-muted">4-year degree program covering programming, algorithms, and software development</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary">Bachelor's</span>
+                                <span class="text-muted">4 Years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="p-4">
+                            <i class="fas fa-calculator fa-3x text-primary mb-3"></i>
+                            <h5>Mathematics</h5>
+                            <p class="text-muted">Advanced mathematics program with focus on applied mathematics and statistics</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary">Bachelor's</span>
+                                <span class="text-muted">3 Years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="p-4">
+                            <i class="fas fa-flask fa-3x text-primary mb-3"></i>
+                            <h5>Chemistry</h5>
+                            <p class="text-muted">Comprehensive chemistry program with practical laboratory experience</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary">Bachelor's</span>
+                                <span class="text-muted">3 Years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="p-4">
+                            <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                            <h5>English Literature</h5>
+                            <p class="text-muted">Study of English literature, language, and creative writing</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary">Bachelor's</span>
+                                <span class="text-muted">3 Years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="p-4">
+                            <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                            <h5>Business Administration</h5>
+                            <p class="text-muted">Comprehensive business program covering management and entrepreneurship</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary">Bachelor's</span>
+                                <span class="text-muted">3 Years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="p-4">
+                            <i class="fas fa-paint-brush fa-3x text-primary mb-3"></i>
+                            <h5>Fine Arts</h5>
+                            <p class="text-muted">Creative arts program covering painting, sculpture, and digital art</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary">Bachelor's</span>
+                                <span class="text-muted">4 Years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty" class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold">Our Faculty</h2>
+                    <p class="text-muted">Meet our dedicated team of educators and researchers</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="faculty-card">
+                        <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px;">
+                            <i class="fas fa-user-tie fa-3x text-white"></i>
+                        </div>
+                        <h5>Prof. Rajesh Kumar</h5>
+                        <p class="text-primary">Head of Computer Science</p>
+                        <p class="text-muted">PhD in Computer Science with 15+ years of teaching experience</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="faculty-card">
+                        <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px;">
+                            <i class="fas fa-user-tie fa-3x text-white"></i>
+                        </div>
+                        <h5>Dr. Priya Sharma</h5>
+                        <p class="text-primary">Mathematics Department</p>
+                        <p class="text-muted">Specialist in Applied Mathematics and Statistics</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="faculty-card">
+                        <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 100px; height: 100px;">
+                            <i class="fas fa-user-tie fa-3x text-white"></i>
+                        </div>
+                        <h5>Prof. Amit Singh</h5>
+                        <p class="text-primary">Chemistry Department</p>
+                        <p class="text-muted">Expert in Organic Chemistry and Research</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions Section -->
+    <section id="admissions" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold">Admission Process</h2>
+                        <p class="text-muted">Simple and transparent admission process</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4 text-center">
+                            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <span class="text-white fw-bold fs-4">1</span>
+                            </div>
+                            <h5>Apply Online</h5>
+                            <p class="text-muted">Fill out the online application form with your details</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <span class="text-white fw-bold fs-4">2</span>
+                            </div>
+                            <h5>Submit Documents</h5>
+                            <p class="text-muted">Upload required documents and certificates</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <span class="text-white fw-bold fs-4">3</span>
+                            </div>
+                            <h5>Get Admitted</h5>
+                            <p class="text-muted">Complete the admission process and start your journey</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="fw-bold mb-4">Contact Us</h2>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                            <h5>Address</h5>
+                            <p class="text-muted">456 Education Avenue<br>Patna, Bihar 800001</p>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-phone fa-2x text-primary mb-3"></i>
+                            <h5>Phone</h5>
+                            <p class="text-muted">+91 98765 43210<br>+91 612 3456789</p>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+                            <h5>Email</h5>
+                            <p class="text-muted">info@biharedu.com<br>admissions@biharedu.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-graduation-cap me-2"></i>Bihar Education Institute</h5>
+                    <p class="text-muted">Empowering minds and building futures through quality education.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted mb-0">&copy; 2024 Bihar Education Institute. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - MittiWeb</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+    <style>
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .search-highlight {
+            background-color: #fef3c7;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        .post-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .post-card:hover {
+            transform: translateY(-5px);
+        }
+        .category-btn {
+            transition: all 0.3s ease;
+        }
+        .category-btn:hover {
+            transform: translateY(-2px);
+        }
+        .floating-action {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .reading-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #10b981, #059669);
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Banner for Donation -->
+    <div class="bg-green-100 text-center py-3 shadow-md">
+        <p class="text-sm md:text-base font-medium text-green-700">
+            🌱 We donate <span class="font-bold">10% of all profits</span> towards the development of Bihar.
+        </p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="{{ url_for('index') }}" class="text-xl font-bold text-green-600 hover:text-green-700 transition-colors">MittiWeb</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="{{ url_for('index') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Home</a>
+                    <a href="{{ url_for('index') }}#templates" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Templates</a>
+                    <a href="{{ url_for('portfolio') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Portfolio</a>
+                    <a href="{{ url_for('faq') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors">FAQ</a>
+                    <a href="{{ url_for('login') }}" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors">Login</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-md text-gray-600 hover:text-green-600 hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="md:hidden hidden bg-gray-50 border-t border-gray-200 py-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="{{ url_for('index') }}" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Home</a>
+                    <a href="{{ url_for('index') }}#templates" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Templates</a>
+                    <a href="{{ url_for('portfolio') }}" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Portfolio</a>
+                    <a href="{{ url_for('faq') }}" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">FAQ</a>
+                    <a href="{{ url_for('login') }}" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors text-center">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-gray-50 via-green-50 to-gray-100 py-12 md:py-24 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-20 h-20 bg-green-500 rounded-full animate-pulse hidden md:block"></div>
+            <div class="absolute top-32 right-20 w-16 h-16 bg-green-500 rounded-full animate-pulse delay-1000 hidden md:block"></div>
+            <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-green-500 rounded-full animate-pulse delay-2000 hidden md:block"></div>
+            <div class="absolute bottom-32 right-1/3 w-8 h-8 bg-green-500 rounded-full animate-pulse delay-500 hidden md:block"></div>
+        </div>
+        
+        <div class="relative max-w-6xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Our Blog</h1>
+            <p class="text-lg text-gray-600 mb-8">Insights, tips, and stories from the world of web development in Bihar</p>
+            
+            <!-- Search Bar -->
+            <div class="max-w-2xl mx-auto mb-8">
+                <div class="relative">
+                    <input type="text" id="searchInput" placeholder="Search articles..." 
+                           class="w-full px-6 py-4 pl-12 pr-4 border border-gray-300 rounded-full focus:ring-2 focus:ring-green-500 focus:border-transparent text-lg">
+                    <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <button id="clearSearch" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 hidden">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="py-12 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <button onclick="filterPosts('all')" class="category-btn active bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-all duration-300 shadow-md">
+                    <i class="fas fa-th-large mr-2"></i>All
+                </button>
+                <button onclick="filterPosts('web-design')" class="category-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-all duration-300 shadow-md">
+                    <i class="fas fa-palette mr-2"></i>Web Design
+                </button>
+                <button onclick="filterPosts('seo')" class="category-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-all duration-300 shadow-md">
+                    <i class="fas fa-search mr-2"></i>SEO
+                </button>
+                <button onclick="filterPosts('business')" class="category-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-all duration-300 shadow-md">
+                    <i class="fas fa-briefcase mr-2"></i>Business
+                </button>
+                <button onclick="filterPosts('technology')" class="category-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-all duration-300 shadow-md">
+                    <i class="fas fa-laptop-code mr-2"></i>Technology
+                </button>
+            </div>
+
+            <!-- Sort Options -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <div class="flex items-center space-x-2">
+                    <label class="text-sm font-medium text-gray-700">Sort by:</label>
+                    <select id="sortSelect" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="title">Title A-Z</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <label class="text-sm font-medium text-gray-700">View:</label>
+                    <button id="gridView" class="p-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button id="listView" class="p-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Featured Post -->
+            <div class="mb-12">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <i class="fas fa-star text-yellow-500 mr-2"></i>Featured Post
+                </h2>
+                <div class="bg-gradient-to-r from-green-600 to-green-700 rounded-2xl p-8 text-white post-card" onclick="openPost('featured')">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <span class="bg-white text-green-600 px-3 py-1 rounded-full text-sm font-semibold mb-4 inline-block">
+                                <i class="fas fa-star mr-1"></i>Featured
+                            </span>
+                            <h3 class="text-3xl font-bold mb-4">The Future of Web Development in Bihar</h3>
+                            <p class="text-green-100 mb-6">Discover how digital transformation is reshaping businesses across Bihar and what it means for local entrepreneurs.</p>
+                            <div class="flex items-center space-x-4 text-sm mb-4">
+                                <span><i class="fas fa-calendar mr-1"></i>January 15, 2024</span>
+                                <span><i class="fas fa-user mr-1"></i>Admin</span>
+                                <span><i class="fas fa-tag mr-1"></i>Technology</span>
+                                <span><i class="fas fa-eye mr-1"></i>1,234 views</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <button class="bg-white text-green-600 px-4 py-2 rounded-full hover:bg-gray-100 transition-colors font-semibold">
+                                    <i class="fas fa-book-open mr-2"></i>Read Article
+                                </button>
+                                <button class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-400 transition-colors">
+                                    <i class="fas fa-share mr-2"></i>Share
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hidden lg:block">
+                            <img src="/static/images/blog/featured-blog.jpg" alt="Featured Post" class="rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Posts Grid -->
+            <div id="postsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Blog posts will be loaded here -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button onclick="loadMorePosts()" id="loadMoreBtn" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                    <i class="fas fa-plus mr-2"></i>Load More Posts
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Stay Updated</h2>
+            <p class="text-lg text-gray-600 mb-8">Subscribe to our newsletter for the latest web development tips and insights</p>
+            
+            <div class="max-w-md mx-auto">
+                <form id="newsletterForm" class="flex">
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email" 
+                           class="flex-1 px-4 py-3 border border-gray-300 rounded-l-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                    <button type="submit" class="bg-green-600 text-white px-6 py-3 rounded-r-lg hover:bg-green-700 transition-colors font-semibold">
+                        <i class="fas fa-paper-plane mr-2"></i>Subscribe
+                    </button>
+                </form>
+                <p class="text-sm text-gray-500 mt-2">We respect your privacy. Unsubscribe at any time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-green-400 mb-4">MittiWeb</h3>
+                    <p class="text-gray-300 mb-4">Rooted in Bihar's soil, growing in the digital world. Professional websites, logos & business cards for local businesses.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-green-400 transition-colors text-xl">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-green-400 transition-colors text-xl">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-green-400 transition-colors text-xl">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-green-400 transition-colors text-xl">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="{{ url_for('index') }}" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="{{ url_for('portfolio') }}" class="text-gray-400 hover:text-white transition-colors">Portfolio</a></li>
+                        <li><a href="{{ url_for('faq') }}" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="{{ url_for('testimonials') }}" class="text-gray-400 hover:text-white transition-colors">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-phone mr-2"></i>+91 98765 43210</p>
+                        <p><i class="fas fa-envelope mr-2"></i>info@mittiweb.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Patna, Bihar</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 MittiWeb. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <div class="floating-action">
+        <button id="scrollToTop" class="bg-green-600 text-white p-3 rounded-full shadow-lg hover:bg-green-700 transition-all duration-300 transform hover:scale-110">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <script>
+        // Sample blog posts data
+        const blogPostsData = [
+            {
+                id: 1,
+                title: "10 Essential Web Design Tips for Small Businesses",
+                slug: "10-essential-web-design-tips-small-businesses",
+                excerpt: "Learn the fundamental web design principles that can help your small business website stand out and convert visitors into customers.",
+                content: "Creating an effective website for your small business doesn't have to be complicated...",
+                category: "web-design",
+                featured_image: "/static/images/blog/featured-blog.jpg",
+                author: "Admin",
+                created_at: "2024-01-15",
+                featured: true,
+                views: 1234,
+                likes: 89,
+                readTime: "5 min read"
+            },
+            {
+                id: 2,
+                title: "SEO Strategies That Actually Work in 2024",
+                slug: "seo-strategies-that-actually-work-2024",
+                excerpt: "Discover the latest SEO techniques that are proven to improve your website's search engine rankings and drive organic traffic.",
+                content: "Search Engine Optimization (SEO) is constantly evolving...",
+                category: "seo",
+                featured_image: "/static/images/blog/business-blog.jpg",
+                author: "Admin",
+                created_at: "2024-01-12",
+                featured: false,
+                views: 987,
+                likes: 67,
+                readTime: "7 min read"
+            },
+            {
+                id: 3,
+                title: "Mobile-First Design: Why It Matters",
+                slug: "mobile-first-design-why-matters",
+                excerpt: "Understand the importance of mobile-first design and how it affects your website's success.",
+                content: "With most users browsing on mobile devices...",
+                category: "web-design",
+                featured_image: "/static/images/blog/technology-blog.jpg",
+                author: "Admin",
+                created_at: "2024-01-10",
+                featured: false,
+                views: 756,
+                likes: 45,
+                readTime: "4 min read"
+            },
+            {
+                id: 4,
+                title: "Digital Marketing Strategies for Small Businesses",
+                slug: "digital-marketing-strategies-small-businesses",
+                excerpt: "Effective digital marketing strategies that small businesses in Bihar can implement to grow online.",
+                content: "Digital marketing doesn't have to be expensive...",
+                category: "business",
+                featured_image: "/static/images/blog/design-blog.jpg",
+                author: "Admin",
+                created_at: "2024-01-08",
+                featured: false,
+                views: 1123,
+                likes: 78,
+                readTime: "6 min read"
+            },
+            {
+                id: 5,
+                title: "The Rise of E-commerce in Bihar",
+                slug: "rise-ecommerce-bihar",
+                excerpt: "How e-commerce is transforming the business landscape in Bihar and what it means for local entrepreneurs.",
+                content: "E-commerce is growing rapidly in Bihar...",
+                category: "business",
+                featured_image: "/static/images/blog/ecommerce-blog.jpg",
+                author: "Admin",
+                created_at: "2024-01-05",
+                featured: false,
+                views: 1456,
+                likes: 92,
+                readTime: "8 min read"
+            },
+            {
+                id: 6,
+                title: "Website Security: Protecting Your Business Online",
+                slug: "website-security-protecting-business-online",
+                excerpt: "Essential security measures every business website should implement to protect customer data.",
+                content: "Website security is more important than ever...",
+                category: "technology",
+                featured_image: "/static/images/blog/marketing-blog.jpg",
+                author: "Admin",
+                created_at: "2024-01-03",
+                featured: false,
+                views: 834,
+                likes: 56,
+                readTime: "5 min read"
+            }
+        ];
+
+        let filteredPosts = blogPostsData;
+        let currentPage = 1;
+        const postsPerPage = 6;
+        let currentView = 'grid';
+        let searchTerm = '';
+
+        // Load posts on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            displayPosts(getPaginatedPosts(filteredPosts, 1));
+            setupEventListeners();
+            updateReadingProgress();
+        });
+
+        function setupEventListeners() {
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            const clearSearch = document.getElementById('clearSearch');
+            
+            searchInput.addEventListener('input', function() {
+                searchTerm = this.value.toLowerCase();
+                if (searchTerm.length > 0) {
+                    clearSearch.classList.remove('hidden');
+                } else {
+                    clearSearch.classList.add('hidden');
+                }
+                filterAndSearch();
+            });
+
+            clearSearch.addEventListener('click', function() {
+                searchInput.value = '';
+                searchTerm = '';
+                clearSearch.classList.add('hidden');
+                filterAndSearch();
+            });
+
+            // Sort functionality
+            document.getElementById('sortSelect').addEventListener('change', function() {
+                sortPosts(this.value);
+            });
+
+            // View toggle
+            document.getElementById('gridView').addEventListener('click', function() {
+                currentView = 'grid';
+                updateViewButtons();
+                displayPosts(getPaginatedPosts(filteredPosts, currentPage));
+            });
+
+            document.getElementById('listView').addEventListener('click', function() {
+                currentView = 'list';
+                updateViewButtons();
+                displayPosts(getPaginatedPosts(filteredPosts, currentPage));
+            });
+
+            // Mobile menu
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                const mobileMenu = document.getElementById('mobileMenu');
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Newsletter form
+            document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('newsletterEmail').value;
+                showAlert('success', 'Thank you for subscribing to our newsletter!');
+                this.reset();
+            });
+
+            // Scroll to top
+            document.getElementById('scrollToTop').addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Reading progress
+            window.addEventListener('scroll', updateReadingProgress);
+        }
+
+        function updateReadingProgress() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('readingProgress').style.width = scrollPercent + '%';
+        }
+
+        function filterAndSearch() {
+            let filtered = blogPostsData;
+
+            // Apply category filter
+            const activeCategory = document.querySelector('.category-btn.active');
+            if (activeCategory && activeCategory.textContent.trim() !== 'All') {
+                const category = activeCategory.textContent.trim().toLowerCase().replace(' ', '-');
+                filtered = filtered.filter(post => post.category === category);
+            }
+
+            // Apply search filter
+            if (searchTerm) {
+                filtered = filtered.filter(post => 
+                    post.title.toLowerCase().includes(searchTerm) ||
+                    post.excerpt.toLowerCase().includes(searchTerm) ||
+                    post.content.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            filteredPosts = filtered;
+            currentPage = 1;
+            displayPosts(getPaginatedPosts(filteredPosts, currentPage));
+        }
+
+        function sortPosts(sortBy) {
+            switch(sortBy) {
+                case 'newest':
+                    filteredPosts.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                    break;
+                case 'oldest':
+                    filteredPosts.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+                    break;
+                case 'title':
+                    filteredPosts.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+                case 'popular':
+                    filteredPosts.sort((a, b) => b.views - a.views);
+                    break;
+            }
+            currentPage = 1;
+            displayPosts(getPaginatedPosts(filteredPosts, currentPage));
+        }
+
+        function updateViewButtons() {
+            const gridBtn = document.getElementById('gridView');
+            const listBtn = document.getElementById('listView');
+            
+            if (currentView === 'grid') {
+                gridBtn.className = 'p-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors';
+                listBtn.className = 'p-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors';
+            } else {
+                gridBtn.className = 'p-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors';
+                listBtn.className = 'p-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors';
+            }
+        }
+
+        function displayPosts(posts) {
+            const container = document.getElementById('postsContainer');
+            
+            if (posts.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-search text-6xl text-gray-300 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-600 mb-2">No posts found</h3>
+                        <p class="text-gray-500">Try adjusting your search or filter</p>
+                        <button onclick="clearAllFilters()" class="mt-4 bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                            Clear Filters
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const gridClass = currentView === 'grid' ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1';
+            container.className = `grid ${gridClass} gap-6`;
+
+            container.innerHTML = posts.map(post => {
+                const highlightedTitle = searchTerm ? highlightText(post.title, searchTerm) : post.title;
+                const highlightedExcerpt = searchTerm ? highlightText(post.excerpt, searchTerm) : post.excerpt;
+
+                return `
+                    <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group post-card ${currentView === 'list' ? 'flex' : ''}" onclick="openPost('${post.slug}')">
+                        <div class="relative overflow-hidden ${currentView === 'list' ? 'w-1/3' : ''}">
+                            <img src="${post.featured_image}" alt="${post.title}" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-white text-gray-800 px-2 py-1 rounded-full text-xs font-semibold">
+                                    ${post.category.charAt(0).toUpperCase() + post.category.slice(1)}
+                                </span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button onclick="event.stopPropagation(); toggleLike(${post.id})" class="bg-white bg-opacity-90 text-gray-600 px-2 py-1 rounded-full text-xs hover:text-red-500 transition-colors">
+                                    <i class="fas fa-heart mr-1"></i>${post.likes}
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 ${currentView === 'list' ? 'w-2/3' : ''}">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3 group-hover:text-green-600 transition-colors">
+                                ${highlightedTitle}
+                            </h3>
+                            
+                            <p class="text-gray-600 mb-4 line-clamp-3">${highlightedExcerpt}</p>
+                            
+                            <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <span><i class="fas fa-calendar mr-1"></i>${new Date(post.created_at).toLocaleDateString()}</span>
+                                    <span><i class="fas fa-user mr-1"></i>${post.author}</span>
+                                    <span><i class="fas fa-clock mr-1"></i>${post.readTime}</span>
+                                </div>
+                                <span><i class="fas fa-eye mr-1"></i>${post.views}</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <a href="/blog/${post.slug}" class="text-green-600 hover:text-green-700 font-semibold transition-colors">
+                                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="event.stopPropagation(); sharePost('${post.slug}')" class="text-gray-400 hover:text-green-600 transition-colors">
+                                        <i class="fas fa-share"></i>
+                                    </button>
+                                    <button onclick="event.stopPropagation(); bookmarkPost(${post.id})" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                                        <i class="far fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function highlightText(text, searchTerm) {
+            if (!searchTerm) return text;
+            const regex = new RegExp(`(${searchTerm})`, 'gi');
+            return text.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        function filterPosts(category) {
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-green-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            
+            event.target.classList.remove('bg-gray-100', 'text-gray-700');
+            event.target.classList.add('active', 'bg-green-600', 'text-white');
+            
+            // Filter posts
+            if (category === 'all') {
+                filteredPosts = blogPostsData;
+            } else {
+                filteredPosts = blogPostsData.filter(post => post.category === category);
+            }
+            
+            // Apply search if active
+            if (searchTerm) {
+                filteredPosts = filteredPosts.filter(post => 
+                    post.title.toLowerCase().includes(searchTerm) ||
+                    post.excerpt.toLowerCase().includes(searchTerm) ||
+                    post.content.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            currentPage = 1;
+            displayPosts(getPaginatedPosts(filteredPosts, currentPage));
+        }
+
+        function getPaginatedPosts(posts, page) {
+            const startIndex = (page - 1) * postsPerPage;
+            const endIndex = startIndex + postsPerPage;
+            return posts.slice(startIndex, endIndex);
+        }
+
+        function loadMorePosts() {
+            currentPage++;
+            const newPosts = getPaginatedPosts(filteredPosts, currentPage);
+            
+            if (newPosts.length === 0) {
+                showAlert('info', 'No more posts to load');
+                document.getElementById('loadMoreBtn').style.display = 'none';
+                return;
+            }
+            
+            const container = document.getElementById('postsContainer');
+            const currentHTML = container.innerHTML;
+            
+            const newHTML = newPosts.map(post => {
+                const highlightedTitle = searchTerm ? highlightText(post.title, searchTerm) : post.title;
+                const highlightedExcerpt = searchTerm ? highlightText(post.excerpt, searchTerm) : post.excerpt;
+
+                return `
+                    <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group post-card ${currentView === 'list' ? 'flex' : ''}" onclick="openPost('${post.slug}')">
+                        <div class="relative overflow-hidden ${currentView === 'list' ? 'w-1/3' : ''}">
+                            <img src="${post.featured_image}" alt="${post.title}" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-white text-gray-800 px-2 py-1 rounded-full text-xs font-semibold">
+                                    ${post.category.charAt(0).toUpperCase() + post.category.slice(1)}
+                                </span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button onclick="event.stopPropagation(); toggleLike(${post.id})" class="bg-white bg-opacity-90 text-gray-600 px-2 py-1 rounded-full text-xs hover:text-red-500 transition-colors">
+                                    <i class="fas fa-heart mr-1"></i>${post.likes}
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 ${currentView === 'list' ? 'w-2/3' : ''}">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-3 group-hover:text-green-600 transition-colors">
+                                ${highlightedTitle}
+                            </h3>
+                            
+                            <p class="text-gray-600 mb-4 line-clamp-3">${highlightedExcerpt}</p>
+                            
+                            <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <span><i class="fas fa-calendar mr-1"></i>${new Date(post.created_at).toLocaleDateString()}</span>
+                                    <span><i class="fas fa-user mr-1"></i>${post.author}</span>
+                                    <span><i class="fas fa-clock mr-1"></i>${post.readTime}</span>
+                                </div>
+                                <span><i class="fas fa-eye mr-1"></i>${post.views}</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <a href="/blog/${post.slug}" class="text-green-600 hover:text-green-700 font-semibold transition-colors">
+                                    Read More <i class="fas fa-arrow-right ml-1"></i>
+                                </a>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="event.stopPropagation(); sharePost('${post.slug}')" class="text-gray-400 hover:text-green-600 transition-colors">
+                                        <i class="fas fa-share"></i>
+                                    </button>
+                                    <button onclick="event.stopPropagation(); bookmarkPost(${post.id})" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                                        <i class="far fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = currentHTML + newHTML;
+        }
+
+        function openPost(slug) {
+            window.location.href = `/blog/${slug}`;
+        }
+
+        function toggleLike(postId) {
+            const post = blogPostsData.find(p => p.id === postId);
+            if (post) {
+                post.likes++;
+                showAlert('success', 'Post liked!');
+                displayPosts(getPaginatedPosts(filteredPosts, currentPage));
+            }
+        }
+
+        function sharePost(slug) {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Check out this article',
+                    text: 'Read this interesting article on MittiWeb',
+                    url: `${window.location.origin}/blog/${slug}`
+                });
+            } else {
+                // Fallback to copying URL
+                navigator.clipboard.writeText(`${window.location.origin}/blog/${slug}`);
+                showAlert('success', 'Link copied to clipboard!');
+            }
+        }
+
+        function bookmarkPost(postId) {
+            showAlert('success', 'Post bookmarked!');
+        }
+
+        function clearAllFilters() {
+            document.getElementById('searchInput').value = '';
+            searchTerm = '';
+            document.getElementById('clearSearch').classList.add('hidden');
+            document.getElementById('sortSelect').value = 'newest';
+            
+            // Reset category filter
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-green-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            document.querySelector('.category-btn').classList.remove('bg-gray-100', 'text-gray-700');
+            document.querySelector('.category-btn').classList.add('active', 'bg-green-600', 'text-white');
+            
+            filteredPosts = blogPostsData;
+            currentPage = 1;
+            displayPosts(getPaginatedPosts(filteredPosts, currentPage));
+            document.getElementById('loadMoreBtn').style.display = 'block';
+        }
+
+        function showAlert(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+                type === 'success' ? 'bg-green-500 text-white' : 
+                type === 'error' ? 'bg-red-500 text-white' :
+                'bg-blue-500 text-white'
+            }`;
+            alertDiv.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} mr-2"></i>
+                    ${message}
+                </div>
+            `;
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.parentNode.removeChild(alertDiv);
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Contact Submissions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 py-4">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-2xl font-bold text-green-600">Admin Panel</h1>
+                    <a href="/" class="text-gray-600 hover:text-green-600">← Back to Website</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <div class="bg-white rounded-lg shadow-sm">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h2 class="text-xl font-semibold text-gray-800">Contact Form Submissions</h2>
+                    <p class="text-gray-600 text-sm mt-1">View and manage customer inquiries</p>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-blue-600" id="totalSubmissions">-</div>
+                            <div class="text-sm text-blue-600">Total Submissions</div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-green-600" id="newSubmissions">-</div>
+                            <div class="text-sm text-green-600">New</div>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-yellow-600" id="contactedSubmissions">-</div>
+                            <div class="text-sm text-yellow-600">Contacted</div>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <div class="text-2xl font-bold text-gray-600" id="closedSubmissions">-</div>
+                            <div class="text-sm text-gray-600">Closed</div>
+                        </div>
+                    </div>
+
+                    <!-- Filter and Search -->
+                    <div class="flex flex-col md:flex-row gap-4 mb-6">
+                        <div class="flex-1">
+                            <input type="text" id="searchInput" placeholder="Search by name, phone, or business type..." 
+                                   class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <select id="statusFilter" class="p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500">
+                            <option value="">All Status</option>
+                            <option value="new">New</option>
+                            <option value="contacted">Contacted</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                        <button id="refreshBtn" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <!-- Submissions Table -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Business Type</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Message</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="submissionsTable" class="bg-white divide-y divide-gray-200">
+                                <!-- Data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="loadingState" class="text-center py-8 hidden">
+                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-green-600"></div>
+                        <p class="mt-2 text-gray-600">Loading submissions...</p>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="text-center py-8 hidden">
+                        <div class="text-6xl mb-4">📝</div>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">No submissions found</h3>
+                        <p class="text-gray-600">No contact form submissions match your current filters.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Admin panel functionality
+        let allSubmissions = [];
+        let filteredSubmissions = [];
+
+        // Load submissions on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSubmissions();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('searchInput').addEventListener('input', filterSubmissions);
+            document.getElementById('statusFilter').addEventListener('change', filterSubmissions);
+            document.getElementById('refreshBtn').addEventListener('click', loadSubmissions);
+        }
+
+        async function loadSubmissions() {
+            showLoading(true);
+            try {
+                const response = await fetch('/api/admin/contacts');
+                if (response.ok) {
+                    allSubmissions = await response.json();
+                    filteredSubmissions = [...allSubmissions];
+                    updateStats();
+                    renderTable();
+                } else {
+                    console.error('Failed to load submissions');
+                }
+            } catch (error) {
+                console.error('Error loading submissions:', error);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function filterSubmissions() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            filteredSubmissions = allSubmissions.filter(submission => {
+                const matchesSearch = !searchTerm || 
+                    submission.name.toLowerCase().includes(searchTerm) ||
+                    submission.phone.includes(searchTerm) ||
+                    submission.business_type.toLowerCase().includes(searchTerm) ||
+                    submission.message.toLowerCase().includes(searchTerm);
+                
+                const matchesStatus = !statusFilter || submission.status === statusFilter;
+                
+                return matchesSearch && matchesStatus;
+            });
+
+            renderTable();
+        }
+
+        function updateStats() {
+            const total = allSubmissions.length;
+            const newCount = allSubmissions.filter(s => s.status === 'new').length;
+            const contactedCount = allSubmissions.filter(s => s.status === 'contacted').length;
+            const closedCount = allSubmissions.filter(s => s.status === 'closed').length;
+
+            document.getElementById('totalSubmissions').textContent = total;
+            document.getElementById('newSubmissions').textContent = newCount;
+            document.getElementById('contactedSubmissions').textContent = contactedCount;
+            document.getElementById('closedSubmissions').textContent = closedCount;
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('submissionsTable');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (filteredSubmissions.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            
+            tbody.innerHTML = filteredSubmissions.map(submission => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm font-medium text-gray-900">${submission.name}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${submission.phone}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${submission.business_type}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm text-gray-900 max-w-xs truncate" title="${submission.message}">
+                            ${submission.message}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">${new Date(submission.created_at).toLocaleDateString()}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusClass(submission.status)}">
+                            ${submission.status.charAt(0).toUpperCase() + submission.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <div class="flex space-x-2">
+                            <a href="https://wa.me/91${submission.phone}" target="_blank" 
+                               class="text-green-600 hover:text-green-900">WhatsApp</a>
+                            <button onclick="updateStatus(${submission.id}, 'contacted')" 
+                                    class="text-blue-600 hover:text-blue-900">Mark Contacted</button>
+                            <button onclick="updateStatus(${submission.id}, 'closed')" 
+                                    class="text-gray-600 hover:text-gray-900">Close</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getStatusClass(status) {
+            switch (status) {
+                case 'new': return 'bg-green-100 text-green-800';
+                case 'contacted': return 'bg-blue-100 text-blue-800';
+                case 'closed': return 'bg-gray-100 text-gray-800';
+                default: return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        function updateStatus(id, newStatus) {
+            // In a real application, you would make an API call to update the status
+            const submission = allSubmissions.find(s => s.id === id);
+            if (submission) {
+                submission.status = newStatus;
+                updateStats();
+                filterSubmissions();
+            }
+        }
+
+        function showLoading(show) {
+            const loadingState = document.getElementById('loadingState');
+            if (show) {
+                loadingState.classList.remove('hidden');
+            } else {
+                loadingState.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - MittiWeb</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+</head>
+<body class="font-sans text-gray-800">
+    <!-- Banner for Donation -->
+    <div class="bg-green-100 text-center py-3 shadow-md">
+        <p class="text-sm md:text-base font-medium text-green-700">
+            🌱 We donate <span class="font-bold">10% of all profits</span> towards the development of Bihar.
+        </p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <a href="{{ url_for('index') }}" class="text-xl font-bold text-green-600">MittiWeb</a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="{{ url_for('index') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Home</a>
+                    <a href="{{ url_for('index') }}#templates" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Templates</a>
+                    <a href="{{ url_for('faq') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors">FAQ</a>
+                    <a href="{{ url_for('testimonials') }}" class="text-gray-600 hover:text-green-600 font-medium transition-colors">Testimonials</a>
+                    <a href="{{ url_for('login') }}" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors">Login</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="lg:hidden p-2 rounded-md text-gray-600 hover:text-green-600 hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-200 py-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="{{ url_for('index') }}" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Home</a>
+                    <a href="{{ url_for('index') }}#templates" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Templates</a>
+                    <a href="{{ url_for('faq') }}" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">FAQ</a>
+                    <a href="{{ url_for('testimonials') }}" class="text-gray-600 hover:text-green-600 font-medium py-2 transition-colors">Testimonials</a>
+                    <div class="pt-4 border-t border-gray-200">
+                        <a href="{{ url_for('login') }}" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors text-center block">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-gray-50 via-green-50 to-gray-100 py-12 md:py-24 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-20 h-20 bg-green-500 rounded-full animate-pulse hidden md:block"></div>
+            <div class="absolute top-32 right-20 w-16 h-16 bg-green-500 rounded-full animate-pulse delay-1000 hidden md:block"></div>
+            <div class="absolute bottom-20 left-1/4 w-12 h-12 bg-green-500 rounded-full animate-pulse delay-2000 hidden md:block"></div>
+            <div class="absolute bottom-32 right-1/3 w-8 h-8 bg-green-500 rounded-full animate-pulse delay-500 hidden md:block"></div>
+        </div>
+        
+        <div class="relative max-w-6xl mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Our Portfolio</h1>
+            <p class="text-lg text-gray-600 mb-8">See the amazing websites we've created for businesses across Bihar</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="py-12 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8">
+                <button onclick="filterPortfolio('all')" class="filter-btn active bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-colors">
+                    All
+                </button>
+                <button onclick="filterPortfolio('restaurant')" class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-colors">
+                    Restaurants
+                </button>
+                <button onclick="filterPortfolio('salon')" class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-colors">
+                    Salons
+                </button>
+                <button onclick="filterPortfolio('grocery')" class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-colors">
+                    Grocery Stores
+                </button>
+                <button onclick="filterPortfolio('medical')" class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-colors">
+                    Medical
+                </button>
+                <button onclick="filterPortfolio('education')" class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-colors">
+                    Education
+                </button>
+                <button onclick="filterPortfolio('ecommerce')" class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-colors">
+                    E-commerce
+                </button>
+                <button onclick="filterPortfolio('realestate')" class="filter-btn bg-gray-100 text-gray-700 px-4 py-2 rounded-full hover:bg-gray-200 transition-colors">
+                    Real Estate
+                </button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div id="portfolioContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Portfolio items will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Our Impact in Numbers</h2>
+                <p class="text-lg text-gray-600">Helping businesses grow across Bihar</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-globe text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">150+</h3>
+                    <p class="text-gray-600">Websites Created</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">120+</h3>
+                    <p class="text-gray-600">Happy Clients</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-star text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">4.9/5</h3>
+                    <p class="text-gray-600">Average Rating</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">5 Days</h3>
+                    <p class="text-gray-600">Average Delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-12 bg-gradient-to-r from-green-600 to-green-700 text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Start Your Project?</h2>
+            <p class="text-lg text-green-100 mb-8">Join hundreds of successful businesses in Bihar</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{{ url_for('index') }}#templates" class="bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Browse Templates
+                </a>
+                <a href="{{ url_for('login') }}" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-600 transition-colors">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-green-400 mb-4">MittiWeb</h3>
+                    <p class="text-gray-300 mb-4">Your gateway to professional websites in Bihar. We help local businesses grow online.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-green-400 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="{{ url_for('index') }}" class="text-gray-300 hover:text-green-400 transition-colors">Home</a></li>
+                        <li><a href="{{ url_for('index') }}#templates" class="text-gray-300 hover:text-green-400 transition-colors">Templates</a></li>
+                        <li><a href="{{ url_for('faq') }}" class="text-gray-300 hover:text-green-400 transition-colors">FAQ</a></li>
+                        <li><a href="{{ url_for('testimonials') }}" class="text-gray-300 hover:text-green-400 transition-colors">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-phone mr-2"></i>+91 98765 43210</p>
+                        <p><i class="fas fa-envelope mr-2"></i>info@mittiweb.com</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Patna, Bihar</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 MittiWeb. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample portfolio data
+        const portfolioData = [
+            {
+                id: 1,
+                title: "Bihar Kitchen",
+                description: "A modern restaurant website with online ordering system",
+                category: "restaurant",
+                image_url: "/static/images/portfolio/restaurant-portfolio.jpg?v=2",
+                website_url: "/preview/restaurant",
+                featured: true,
+                created_at: "2024-01-15"
+            },
+            {
+                id: 2,
+                title: "Glamour Salon",
+                description: "Elegant salon website with appointment booking",
+                category: "salon",
+                image_url: "/static/images/portfolio/salon-portfolio.jpg?v=2",
+                website_url: "/preview/salon",
+                featured: true,
+                created_at: "2024-01-10"
+            },
+            {
+                id: 3,
+                title: "Fresh Mart",
+                description: "Grocery store with online delivery system",
+                category: "grocery",
+                image_url: "/static/images/portfolio/grocery-portfolio.jpg?v=2",
+                website_url: "/preview/grocery",
+                featured: false,
+                created_at: "2024-01-08"
+            },
+            {
+                id: 4,
+                title: "Sharma Medical Center",
+                description: "Professional medical website with patient portal",
+                category: "medical",
+                image_url: "/static/images/portfolio/medical-portfolio.jpg?v=2",
+                website_url: "/preview/medical",
+                featured: true,
+                created_at: "2024-01-05"
+            },
+            {
+                id: 5,
+                title: "Patna Electronics",
+                description: "E-commerce website for electronics store",
+                category: "ecommerce",
+                image_url: "/static/images/portfolio/ecommerce-portfolio.jpg?v=2",
+                website_url: "/preview/ecommerce",
+                featured: false,
+                created_at: "2024-01-03"
+            },
+            {
+                id: 6,
+                title: "Gupta Real Estate",
+                description: "Real estate website with property listings",
+                category: "realestate",
+                image_url: "/static/images/portfolio/realestate-portfolio.jpg?v=2",
+                website_url: "/preview/realestate",
+                featured: true,
+                created_at: "2024-01-01"
+            },
+            {
+                id: 7,
+                title: "Bihar School",
+                description: "Educational institution website",
+                category: "education",
+                image_url: "/static/images/portfolio/education-portfolio.jpg?v=2",
+                website_url: "/preview/education",
+                featured: false,
+                created_at: "2023-12-28"
+            },
+            {
+                id: 8,
+                title: "Spice Garden",
+                description: "Restaurant specializing in authentic Bihari cuisine",
+                category: "restaurant",
+                image_url: "/static/images/portfolio/spice-garden-portfolio.jpg?v=2",
+                website_url: "/preview/restaurant",
+                featured: false,
+                created_at: "2023-12-25"
+            },
+            {
+                id: 9,
+                title: "Beauty Studio",
+                description: "Modern beauty salon with online booking",
+                category: "salon",
+                image_url: "/static/images/portfolio/beauty-portfolio.jpg?v=2",
+                website_url: "/preview/salon",
+                featured: false,
+                created_at: "2023-12-20"
+            }
+        ];
+
+        let filteredPortfolio = portfolioData;
+
+        // Load portfolio on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            displayPortfolio(portfolioData);
+        });
+
+        function displayPortfolio(portfolio) {
+            const container = document.getElementById('portfolioContainer');
+            
+            if (portfolio.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <i class="fas fa-images text-6xl text-gray-300 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-600 mb-2">No portfolio items found</h3>
+                        <p class="text-gray-500">Try adjusting your filter</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = portfolio.map(item => `
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
+                    <div class="relative overflow-hidden">
+                        <img src="${item.image_url}" alt="${item.title}" class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                        ${item.featured ? '<div class="absolute top-4 left-4 bg-yellow-500 text-white px-2 py-1 rounded-full text-xs font-semibold">Featured</div>' : ''}
+                        <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                            <a href="${item.website_url}" class="opacity-0 group-hover:opacity-100 bg-white text-gray-800 px-4 py-2 rounded-lg font-semibold transition-all duration-300 transform translate-y-4 group-hover:translate-y-0">
+                                <i class="fas fa-eye mr-2"></i>Preview Template
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xl font-semibold text-gray-800">${item.title}</h3>
+                            <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold">
+                                ${item.category.charAt(0).toUpperCase() + item.category.slice(1)}
+                            </span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-4">${item.description}</p>
+                        
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>${new Date(item.created_at).toLocaleDateString()}</span>
+                            <a href="${item.website_url}" class="text-green-600 hover:text-green-700 font-semibold">
+                                View Template <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterPortfolio(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-green-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            
+            event.target.classList.remove('bg-gray-100', 'text-gray-700');
+            event.target.classList.add('active', 'bg-green-600', 'text-white');
+            
+            // Filter portfolio
+            if (category === 'all') {
+                filteredPortfolio = portfolioData;
+            } else {
+                filteredPortfolio = portfolioData.filter(item => item.category === category);
+            }
+            
+            displayPortfolio(filteredPortfolio);
+        }
+    </script>
+    
+    <!-- Mobile Menu JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    
+                    // Toggle hamburger icon
+                    const icon = mobileMenuButton.querySelector('svg');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+                    } else {
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+                    }
+                });
+                
+                // Close mobile menu when clicking on a link
+                const mobileLinks = mobileMenu.querySelectorAll('a');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuButton.querySelector('svg');
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+                    });
+                });
+                
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!mobileMenuButton.contains(event.target) && !mobileMenu.contains(event.target)) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuButton.querySelector('svg');
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-green-600', 'text-white');
+                btn.classList.add('bg-gray-100', 'text-gray-700');
+            });
+            
+            event.target.classList.remove('bg-gray-100', 'text-gray-700');
+            event.target.classList.add('active', 'bg-green-600', 'text-white');
+            
+            // Filter portfolio
+            if (category === 'all') {
+                filteredPortfolio = portfolioData;
+            } else {
+                filteredPortfolio = portfolioData.filter(item => item.category === category);
+            }
+            
+            displayPortfolio(filteredPortfolio);
+        }
+    </script>
+    
+    <!-- Mobile Menu JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    
+                    // Toggle hamburger icon
+                    const icon = mobileMenuButton.querySelector('svg');
+                    if (mobileMenu.classList.contains('hidden')) {
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+                    } else {
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+                    }
+                });
+                
+                // Close mobile menu when clicking on a link
+                const mobileLinks = mobileMenu.querySelectorAll('a');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuButton.querySelector('svg');
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+                    });
+                });
+                
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', function(event) {
+                    if (!mobileMenuButton.contains(event.target) && !mobileMenu.contains(event.target)) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuButton.querySelector('svg');
+                        icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
